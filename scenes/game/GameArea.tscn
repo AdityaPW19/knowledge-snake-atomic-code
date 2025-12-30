@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://xf7f0aisn8sv"]
+
+[node name="GameArea" type="Node2D"]

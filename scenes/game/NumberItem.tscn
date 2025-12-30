@@ -1,0 +1,124 @@
+[gd_scene load_steps=11 format=3 uid="uid://cj7v7tp7hehw6"]
+
+[ext_resource type="Script" uid="uid://b0xw8ayvu3t0r" path="res://scripts/game/NumberItem.gd" id="1_bnowg"]
+[ext_resource type="Texture2D" uid="uid://cxh7aga85pbbr" path="res://assets/Sequence/sequence circle blue.png" id="2_4mxyw"]
+[ext_resource type="FontFile" uid="uid://bseh15ef1yqw5" path="res://assets/fonts/JungleAdventurer.ttf" id="2_npmxh"]
+[ext_resource type="Texture2D" uid="uid://cqcbnuwxwy6x2" path="res://assets/Sequence/sequence circle green.png" id="3_jdwag"]
+[ext_resource type="Texture2D" uid="uid://cd7og78h77vge" path="res://assets/Sequence/sequence circle purple.png" id="4_kib76"]
+[ext_resource type="Texture2D" uid="uid://cjn6nv6820vy7" path="res://assets/Sequence/sequence circle red.png" id="5_npmxh"]
+[ext_resource type="Texture2D" uid="uid://cg67m8uwrxf2n" path="res://assets/Sequence/sequence circle yellow.png" id="6_3sa8m"]
+[ext_resource type="Texture2D" uid="uid://dkv7c7vitlxwu" path="res://assets/Sequence/sequence circle Teal.png" id="6_kib76"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pfljx"]
+radius = 0.769675
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_shgb4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_4mxyw")
+}],
+"loop": true,
+"name": &"Blue",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_jdwag")
+}],
+"loop": true,
+"name": &"Green",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_kib76")
+}],
+"loop": true,
+"name": &"Purple",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_npmxh")
+}],
+"loop": true,
+"name": &"Red",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_kib76")
+}],
+"loop": true,
+"name": &"Teal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_3sa8m")
+}],
+"loop": true,
+"name": &"Yellow",
+"speed": 5.0
+}]
+
+[node name="NumberItem" type="Area2D"]
+z_index = 1
+collision_layer = 2
+script = ExtResource("1_bnowg")
+
+[node name="Background" type="ColorRect" parent="."]
+visible = false
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+color = Color(0.489527, 0.992633, 0.817203, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(50, 50)
+shape = SubResource("CircleShape2D_pfljx")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="Label" type="Label" parent="."]
+modulate = Color(0.000693898, 0.000693898, 0.000693898, 1)
+z_index = 10
+offset_left = -33.0
+offset_top = -24.0
+offset_right = 33.0
+offset_bottom = 26.0
+scale = Vector2(0.995173, 0.995173)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("2_npmxh")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="."]
+visible = false
+offset_left = -19.0
+offset_top = -21.0
+offset_right = 21.0
+offset_bottom = 19.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.747481, 0.747481)
+sprite_frames = SubResource("SpriteFrames_shgb4")
+animation = &"Blue"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 50
+texture = ExtResource("6_3sa8m")
+lifetime = 0.8
+one_shot = true
+direction = Vector2(1, -1)
+spread = 180.0
+gravity = Vector2(0, 300)
+initial_velocity_min = 120.0
+initial_velocity_max = 250.0
+scale_amount_min = 0.1
+scale_amount_max = 0.1

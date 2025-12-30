@@ -1,0 +1,151 @@
+[gd_scene load_steps=16 format=3 uid="uid://c74mq31mvt6ao"]
+
+[ext_resource type="Script" uid="uid://cqmd6fplsgq2d" path="res://scripts/game/Snake.gd" id="1_i2520"]
+[ext_resource type="Texture2D" uid="uid://dcsg3w0oxmgvm" path="res://assets/sprites/snake/head.png" id="2_71w45"]
+[ext_resource type="Texture2D" uid="uid://du6wgj4oatnj4" path="res://assets/sprites/snake/GREEN.png" id="3_4lf7w"]
+[ext_resource type="Texture2D" uid="uid://dakup667ywjsu" path="res://assets/sprites/snake/Snake tongue.png" id="3_xjitb"]
+[ext_resource type="Texture2D" uid="uid://yg5x3d548yon" path="res://assets/sprites/snake/snake eyes.png" id="4_dilpw"]
+[ext_resource type="Texture2D" uid="uid://daoiyiim7vfqp" path="res://assets/sprites/snake/Red snake.png" id="4_q8005"]
+
+[sub_resource type="Animation" id="Animation_vvwm7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HeadArea/SnakeTongue:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(5.6, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_xjitb"]
+resource_name = "Snake_Tongue_Animate"
+length = 0.4093
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HeadArea/SnakeTongue:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(0.5, 1, 1),
+"update": 0,
+"values": [Vector2(5.6, 0), Vector2(13.6, 0), Vector2(5.6, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xud84"]
+_data = {
+&"RESET": SubResource("Animation_vvwm7"),
+&"Snake_Tongue_Animate": SubResource("Animation_xjitb")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vkyg8"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vvwm7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_xjitb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dilpw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_4lf7w")
+}],
+"loop": true,
+"name": &"Green",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_q8005")
+}],
+"loop": true,
+"name": &"Red",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q8005"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_dilpw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_71w45"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4lf7w"]
+radius = 2.28035
+
+[node name="Snake" type="CharacterBody2D"]
+scale = Vector2(5, 5)
+collision_mask = 3
+script = ExtResource("1_i2520")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_xud84")
+}
+
+[node name="HeadArea" type="Area2D" parent="."]
+z_index = 1
+collision_mask = 19
+
+[node name="Sprite2D" type="Sprite2D" parent="HeadArea"]
+visible = false
+z_index = 10
+position = Vector2(1.6, 1.42109e-15)
+rotation = 4.71239
+scale = Vector2(0.055, 0.055)
+texture = ExtResource("2_71w45")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HeadArea"]
+shape = SubResource("CircleShape2D_vkyg8")
+
+[node name="SnakeTongue" type="AnimatedSprite2D" parent="HeadArea"]
+position = Vector2(5.6, 0)
+scale = Vector2(0.0437502, 0.0437502)
+sprite_frames = SubResource("SpriteFrames_vvwm7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="HeadArea"]
+scale = Vector2(0.138064, 0.138064)
+sprite_frames = SubResource("SpriteFrames_dilpw")
+animation = &"Green"
+
+[node name="Snake Eyes" type="AnimatedSprite2D" parent="HeadArea/AnimatedSprite2D"]
+position = Vector2(17.3832, 0)
+scale = Vector2(0.482005, 0.482005)
+sprite_frames = SubResource("SpriteFrames_q8005")
+
+[node name="SegmentContainer" type="Node2D" parent="."]
+
+[node name="HeadCollider" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_71w45")
+
+[node name="SelfCollisionArea" type="Area2D" parent="."]
+collision_mask = 17
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SelfCollisionArea"]
+shape = SubResource("CircleShape2D_4lf7w")
+
+[node name="InvincibilityTimer" type="Timer" parent="."]
+wait_time = 0.9
+one_shot = true
+
+[connection signal="area_entered" from="HeadArea" to="." method="_on_head_area_area_entered"]
