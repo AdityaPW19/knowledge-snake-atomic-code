@@ -25,7 +25,7 @@ func _ready():
 	SequenceManager.sequence_started.connect(_on_sequence_started)
 		# Initialize Analytics using the existing 'session_name' parameter
 	var current_session_name = "session-" + str(Time.get_unix_time_from_system())
-	Analytics.initialize("knowledge-snake-arithmetic", current_session_name)
+	Analytics.initialize("knowledge-snake-atomic", current_session_name)
 	print(current_session_name)
 	print("🧠 GameManager: Ready and waiting for sequence.")
 	
@@ -36,7 +36,16 @@ func signal_scene_is_ready():
 	print("🧠 GameManager: Scene is ready. Setting state to PLAYING.")
 	set_game_state(GameState.PLAYING)
 	
-	# Analytics: Start Level
+	# Reset the run score here so every entry path starts at 0. The main-menu
+	# Play button loads the Game scene directly (bypassing start_game()), so
+	# without this a score from an abandoned run would carry into the next one.
+	current_score = 0
+	emit_signal("score_updated", current_score)
+	
+	# Analytics: Start a fresh run. Clearing here (rather than only on submit)
+	# discards any data from a run abandoned via the pause menu, which never
+	# triggers end_game()/submit_report().
+	Analytics.reset_report_data()
 	_level_start_time_ms = Time.get_ticks_msec()
 	Analytics.start_level(LEVEL_ID)
 

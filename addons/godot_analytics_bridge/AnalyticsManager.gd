@@ -4,6 +4,7 @@ extends Node
 var _game_id: String = ""
 var _session_name: String = ""
 var _is_initialized: bool = false
+var _web_parent_origin: String = "*"
 
 # --- Data Store (Strict Schema) ---
 var _report_data: Dictionary = {
@@ -102,6 +103,31 @@ func submit_report() -> void:
 	
 	emit_signal("analytics_sent", _report_data)
 
+	# Clear accumulated data after submitting so the next run/session starts fresh.
+	# Without this, restarting the level (which does not re-run initialize()) would
+	# re-send all previously reported levels/tasks and double-count their XP.
+	_reset_report_data()
+
+## Clears all accumulated report data so a new run starts fresh.
+## Call this when (re)starting a run, including restarts that bypass end_game()
+## (e.g. quitting/restarting from the pause menu), to avoid leaking the previous
+## run's tasks/XP into the next submitted payload.
+func reset_report_data() -> void:
+	_reset_report_data()
+
+## Clears all per-session report data while keeping the active gameId/session name.
+func _reset_report_data() -> void:
+	_report_data.diagnostics.levels = []
+	_report_data.rawData = []
+	_report_data.xpEarnedTotal = 0
+
+## Optional runtime web configuration (parent origin, etc.)
+func set_web_config(config: Dictionary) -> void:
+	if not config: return
+	if config.has("parentOrigin"):
+		_web_parent_origin = str(config.parentOrigin)
+	# Future opts can be added here (e.g., useShim)
+
 # --- Internal Helpers ---
 
 func _get_level_by_id(id: String):
@@ -114,15 +140,37 @@ func _get_level_by_id(id: String):
 
 func _send_via_js_bridge(json_payload: String) -> void:
 	# Godot 4.x uses JavaScriptBridge. Godot 3.x uses JavaScript.
-	# This implementation targets Godot 4.x.
-	if JavaScriptBridge:
-		# Safe injection that checks if the React Native Bridge exists
-		var js_code = """
-			if (window.ReactNativeWebView) {
-				window.ReactNativeWebView.postMessage('%s');
-			} else {
-				console.warn('Godot Analytics: ReactNativeWebView not found. Payload:', '%s');
+	# This implementation targets Godot 4.x and attempts multiple delivery channels:
+	# 1) ReactNativeWebView.postMessage
+	# 2) window.__GodotAnalyticsPost (optional shim)
+	# 3) window.parent.postMessage (iframe/embed)
+	if not JavaScriptBridge:
+		return
+
+	# Escape backslashes and single quotes to safely embed into a single-quoted JS literal
+	var safe = json_payload.replace("\\", "\\\\")
+	safe = safe.replace("'", "\\'")
+
+	var js_code = """
+		(function(){
+			var payloadStr = '%s';
+			try {
+				if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) {
+					window.ReactNativeWebView.postMessage(payloadStr);
+					return;
+				}
+				if (window.__GodotAnalyticsPost && typeof window.__GodotAnalyticsPost === 'function') {
+					try { window.__GodotAnalyticsPost(payloadStr, { parentOrigin: '%s' }); return; } catch(e){}
+				}
+				if (window.parent) {
+					var origin = window.__GodotAnalyticsParentOrigin || '%s';
+					try { window.parent.postMessage(payloadStr, origin); return; } catch(e){}
+				}
+				console.warn('Godot Analytics: no delivery channel found for payload.');
+			} catch (e) {
+				console.warn('Godot Analytics: failed to deliver payload', e);
 			}
-		""" % [json_payload, json_payload]
-		
-		JavaScriptBridge.eval(js_code)
+		})();
+	""" % [safe, _web_parent_origin, _web_parent_origin]
+
+	JavaScriptBridge.eval(js_code)

@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://bcn42i3b344gv"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bcn42i3b344gv"]
 
 [ext_resource type="Shader" uid="uid://bd0cnl1f62q77" path="res://assets/Shaders/speedlines.gdshader" id="1_1211p"]
 [ext_resource type="Texture2D" uid="uid://bdxdlyf4jq1jr" path="res://assets/Shaders/Mikes-Favourite-Noise-Texture.jpg" id="2_jna1n"]

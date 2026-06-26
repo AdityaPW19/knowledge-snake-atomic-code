@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://begfxb032tx6l"]
+[gd_scene format=3 uid="uid://begfxb032tx6l"]
 
 [ext_resource type="Script" uid="uid://b2wwwmy2a7tu3" path="res://scripts/game/Main.gd" id="1_u1xfj"]
 [ext_resource type="Texture2D" uid="uid://d278lrhbi6s1h" path="res://assets/Background/game background.png" id="2_1rhdn"]
@@ -120,10 +120,10 @@ _data = {
 &"Starting_Anim": SubResource("Animation_p5fgu")
 }
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=126025858]
 script = ExtResource("1_u1xfj")
 
-[node name="StartingScreen" type="Control" parent="."]
+[node name="StartingScreen" type="Control" parent="." unique_id=80170225]
 material = ExtResource("2_sjxhf")
 layout_mode = 3
 anchors_preset = 15
@@ -132,7 +132,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureBG" type="TextureRect" parent="StartingScreen"]
+[node name="TextureBG" type="TextureRect" parent="StartingScreen" unique_id=266261265]
 visible = false
 modulate = Color(1, 1, 1, 0.760784)
 layout_mode = 0
@@ -140,7 +140,7 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 texture = ExtResource("2_1rhdn")
 
-[node name="ColorRect" type="ColorRect" parent="StartingScreen"]
+[node name="ColorRect" type="ColorRect" parent="StartingScreen" unique_id=590833714]
 modulate = Color(1, 1, 1, 0.639216)
 layout_mode = 1
 anchors_preset = 15
@@ -153,7 +153,7 @@ grow_vertical = 2
 scale = Vector2(1.9272, 1.9272)
 color = Color(0.210186, 4.45691e-05, 0.771321, 1)
 
-[node name="MathsSymbols" type="TextureRect" parent="StartingScreen"]
+[node name="MathsSymbols" type="TextureRect" parent="StartingScreen" unique_id=1488812415]
 modulate = Color(1, 1, 1, 0.384314)
 layout_mode = 0
 offset_left = 21.0
@@ -166,7 +166,7 @@ script = ExtResource("8_p5fgu")
 shake_intensity = 2.0
 shake_speed = 1.0
 
-[node name="SpeedLines" type="ColorRect" parent="StartingScreen"]
+[node name="SpeedLines" type="ColorRect" parent="StartingScreen" unique_id=1581101874]
 material = ExtResource("2_sjxhf")
 layout_mode = 0
 offset_top = -2.0
@@ -174,7 +174,7 @@ offset_right = 1920.0
 offset_bottom = 1078.0
 scale = Vector2(1.1922, 1.1922)
 
-[node name="SnakeLogo" type="TextureRect" parent="StartingScreen"]
+[node name="SnakeLogo" type="TextureRect" parent="StartingScreen" unique_id=86832536]
 layout_mode = 0
 offset_left = 973.0
 offset_top = 205.0
@@ -186,7 +186,7 @@ script = ExtResource("8_p5fgu")
 shake_intensity = 10.0
 shake_speed = 1.0
 
-[node name="ArithmeticLogo" type="TextureRect" parent="StartingScreen/SnakeLogo"]
+[node name="ArithmeticLogo" type="TextureRect" parent="StartingScreen/SnakeLogo" unique_id=205339060]
 visible = false
 layout_mode = 0
 offset_left = 238.487
@@ -196,7 +196,7 @@ offset_bottom = 818.496
 scale = Vector2(0.444085, 0.444085)
 texture = ExtResource("7_3km4f")
 
-[node name="GameName" type="Label" parent="StartingScreen/SnakeLogo"]
+[node name="GameName" type="Label" parent="StartingScreen/SnakeLogo" unique_id=137743900]
 layout_mode = 0
 offset_left = 148.166
 offset_top = 398.831
@@ -219,7 +219,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 uppercase = true
 
-[node name="RichTextLabel" type="RichTextLabel" parent="StartingScreen/SnakeLogo"]
+[node name="RichTextLabel" type="RichTextLabel" parent="StartingScreen/SnakeLogo" unique_id=186979776]
 visible = false
 clip_contents = false
 layout_mode = 0
@@ -230,10 +230,10 @@ offset_bottom = 468.284
 theme_override_colors/default_color = Color(0.921569, 0.462745, 0.00784314, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0.384314, 0.192157, 0.0784314, 1)
-theme_override_constants/outline_size = 16
-theme_override_constants/shadow_offset_y = 6
-theme_override_constants/shadow_offset_x = 6
 theme_override_constants/shadow_outline_size = 45
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 16
 theme_override_font_sizes/normal_font_size = 74
 text = "Arithmetic"
 fit_content = true
@@ -241,7 +241,7 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SnakeGraphic" type="TextureRect" parent="StartingScreen"]
+[node name="SnakeGraphic" type="TextureRect" parent="StartingScreen" unique_id=2129872838]
 layout_mode = 0
 offset_left = -165.0
 offset_top = 46.0
@@ -253,7 +253,7 @@ script = ExtResource("6_qkm1d")
 shake_intensity = 10.0
 shake_speed = 5.0
 
-[node name="ButtonsContainer" type="Control" parent="StartingScreen"]
+[node name="ButtonsContainer" type="Control" parent="StartingScreen" unique_id=1165022345]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -270,7 +270,7 @@ scale = Vector2(0.739061, 0.739061)
 pivot_offset = Vector2(-14.8838, -178.605)
 script = ExtResource("8_p5fgu")
 
-[node name="PlayButton" type="TextureButton" parent="StartingScreen/ButtonsContainer"]
+[node name="PlayButton" type="TextureButton" parent="StartingScreen/ButtonsContainer" unique_id=1955684105]
 layout_mode = 0
 offset_left = -284.0
 offset_top = -303.0
@@ -280,7 +280,7 @@ pivot_offset = Vector2(271, 115)
 texture_normal = ExtResource("4_ko0rf")
 stretch_mode = 0
 
-[node name="Label" type="Label" parent="StartingScreen/ButtonsContainer/PlayButton"]
+[node name="Label" type="Label" parent="StartingScreen/ButtonsContainer/PlayButton" unique_id=1062737755]
 layout_mode = 0
 offset_left = 41.0
 offset_top = 47.0
@@ -296,7 +296,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="SettingsButton" type="TextureButton" parent="StartingScreen/ButtonsContainer"]
+[node name="SettingsButton" type="TextureButton" parent="StartingScreen/ButtonsContainer" unique_id=253179206]
 visible = false
 layout_mode = 0
 offset_left = -287.0
@@ -308,7 +308,7 @@ pivot_offset = Vector2(271, 115)
 texture_normal = ExtResource("6_3km4f")
 stretch_mode = 0
 
-[node name="Label" type="Label" parent="StartingScreen/ButtonsContainer/SettingsButton"]
+[node name="Label" type="Label" parent="StartingScreen/ButtonsContainer/SettingsButton" unique_id=638827432]
 layout_mode = 0
 offset_left = -36.2317
 offset_top = 74.9263
@@ -323,7 +323,5 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_2tpxt")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1108542723]
+libraries/ = SubResource("AnimationLibrary_2tpxt")
